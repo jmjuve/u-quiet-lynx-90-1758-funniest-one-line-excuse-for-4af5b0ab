@@ -12,7 +12,7 @@ ENTRY = "I was on time until my bed filed a restraining order against mornings a
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
@@ -25,7 +25,9 @@ def main():
     assert len(lines) == 1, f"gate failed: {len(lines)} lines"
     assert 1 <= len(lines[0]) <= 200, f"gate failed: {len(lines[0])} chars"
     assert lines[0].strip(), "gate failed: blank entry"
-    print(f"OK: entry.txt = {len(lines[0])} chars, 1 line")
+    assert lines[0] == ENTRY, "gate failed: entry.txt differs from ENTRY"
+    os.chmod(path, 0o644)
+    print(f"OK: entry.txt = {len(lines[0])} chars, 1 line, {os.path.getsize(path)} bytes")
     return 0
 
 
